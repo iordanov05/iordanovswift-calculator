@@ -14,6 +14,11 @@ final class CalculatorViewController: UIViewController {
     private var piResult: String?
     private var isCalculatingPi = false
     private var surpriseLabel: UILabel?
+    private lazy var collapsedDisplayHeight = displayHeight.constant
+    private let expressionPreview = ExpressionPreview()
+    private var previewIsOpen = false
+
+    var expressionGestureHost: UIView { displayCard }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -47,8 +52,14 @@ final class CalculatorViewController: UIViewController {
     }
 
     override func viewWillDisappear(_ animated: Bool) {
+        closePreview(animated: false)
         navigationController?.setNavigationBarHidden(false, animated: animated)
         super.viewWillDisappear(animated)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        (UIApplication.shared.delegate as? LongPressGestureAdder)?.addGestureRecognizer()
     }
 
     @IBAction private func tapKey(_ sender: UIButton) {
@@ -178,5 +189,70 @@ final class CalculatorViewController: UIViewController {
     @objc private func closeSurprise() {
         surpriseLabel?.removeFromSuperview()
         surpriseLabel = nil
+    }
+
+    private func closePreview(animated: Bool) {
+        guard previewIsOpen else { return }
+        previewIsOpen = false
+        displayHeight.constant = collapsedDisplayHeight
+        let changes = {
+            self.expressionLabel.alpha = 1
+            self.shared.alpha = 0
+            self.view.layoutIfNeeded()
+        }
+        let finish: (Bool) -> Void = { [weak self] _ in
+            guard let self, !self.previewIsOpen else { return }
+            self.shared.removeFromSuperview()
+        }
+        if animated && !UIAccessibility.isReduceMotionEnabled {
+            UIView.animate(withDuration: 0.24, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction],
+                           animations: changes, completion: finish)
+        } else {
+            changes()
+            finish(true)
+        }
+    }
+}
+
+extension CalculatorViewController: LongPressViewProtocol {
+    var shared: UIView { expressionPreview }
+
+    @objc func handleLongPress(_ recognizer: UILongPressGestureRecognizer) {
+        switch recognizer.state {
+        case .began:
+            startAnimation()
+        case .ended, .cancelled, .failed:
+            stopAnimation()
+        default:
+            break
+        }
+    }
+
+    func startAnimation() {
+        guard !previewIsOpen, let text = expressionLabel.text, !text.isEmpty else { return }
+        previewIsOpen = true
+        expressionPreview.show(text)
+        if shared.superview == nil {
+            shared.alpha = 0
+            displayCard.addSubview(shared)
+            NSLayoutConstraint.activate([
+                shared.leadingAnchor.constraint(equalTo: displayCard.leadingAnchor, constant: 20),
+                shared.trailingAnchor.constraint(equalTo: displayCard.trailingAnchor, constant: -20),
+                shared.topAnchor.constraint(equalTo: expressionLabel.topAnchor),
+                shared.bottomAnchor.constraint(equalTo: resultLabel.topAnchor, constant: -8)
+            ])
+        }
+        let availableHeight = view.safeAreaLayoutGuide.layoutFrame.height
+        displayHeight.constant = collapsedDisplayHeight + min(112, availableHeight * 0.14)
+        UIView.animate(withDuration: UIAccessibility.isReduceMotionEnabled ? 0 : 0.27,
+                       delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
+            self.expressionLabel.alpha = 0
+            self.shared.alpha = 1
+            self.view.layoutIfNeeded()
+        }
+    }
+
+    func stopAnimation() {
+        closePreview(animated: true)
     }
 }
