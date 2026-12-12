@@ -55,12 +55,13 @@ struct CalculatorEngine {
     private struct PendingOperation {
         let accumulated: Decimal
         let prefix: String
-        let operation: CalculatorOperation
+        var operation: CalculatorOperation
 
         var expression: String { "\(prefix) \(operation.symbol)" }
     }
 
     private static let locale = Locale(identifier: "ru_RU")
+    private static let maxInputDigits = 30
 
     private var state = State.entry("")
     private var pending: PendingOperation?
@@ -96,7 +97,9 @@ struct CalculatorEngine {
     }
 
     mutating func enterDigit(_ digit: String) {
+        guard digit.count == 1, "0123456789".contains(digit) else { return }
         let current = entry == "0" ? "" : entry
+        guard current.filter(\.isNumber).count < Self.maxInputDigits else { return }
         state = .entry(current + digit)
     }
 
@@ -106,7 +109,10 @@ struct CalculatorEngine {
     }
 
     mutating func chooseOperation(_ operation: CalculatorOperation) {
-        guard !entry.isEmpty || justFinished else { return }
+        if case .entry("") = state {
+            pending?.operation = operation
+            return
+        }
         guard !hasError else { return }
         guard let value = currentValue else {
             fail()
@@ -125,7 +131,7 @@ struct CalculatorEngine {
 
     @discardableResult
     mutating func evaluate() -> CalculationRecord? {
-        guard pending != nil, !entry.isEmpty else { return nil }
+        guard pending != nil else { return nil }
         let expression = expressionText
         guard let value = currentValue else {
             fail()
