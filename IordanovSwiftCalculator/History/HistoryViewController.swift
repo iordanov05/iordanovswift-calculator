@@ -1,6 +1,8 @@
 import UIKit
 
 final class HistoryViewController: UIViewController {
+    var onSelectRecord: ((CalculationRecord) -> Void)?
+
     private let records: [CalculationRecord]
     private let tableView = UITableView(frame: .zero, style: .plain)
 
@@ -24,8 +26,9 @@ final class HistoryViewController: UIViewController {
         tableView.tableFooterView = UIView()
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 90
-        tableView.allowsSelection = false
+        tableView.allowsSelection = onSelectRecord != nil
         tableView.dataSource = self
+        tableView.delegate = self
         tableView.accessibilityIdentifier = "calculationHistory"
         tableView.register(
             UINib(nibName: HistoryEntryCell.reuseIdentifier, bundle: nil),
@@ -77,6 +80,16 @@ extension HistoryViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: HistoryEntryCell.reuseIdentifier, for: indexPath)
         (cell as? HistoryEntryCell)?.apply(records[indexPath.row])
+        cell.selectionStyle = onSelectRecord == nil ? .none : .default
+        cell.accessibilityTraits = onSelectRecord == nil ? .staticText : .button
+        cell.accessibilityHint = onSelectRecord == nil ? nil : "Подставляет результат в калькулятор"
         return cell
+    }
+}
+
+extension HistoryViewController: UITableViewDelegate {
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        onSelectRecord?(records[indexPath.row])
     }
 }

@@ -105,6 +105,13 @@ final class CalculatorViewController: UIViewController {
 
     @IBAction private func openHistory() {
         let history = HistoryViewController(records: records)
+        history.onSelectRecord = { [weak self] record in
+            guard let self else { return }
+            self.piResult = nil
+            self.engine.loadResult(record)
+            self.refreshDisplay()
+            self.navigationController?.popViewController(animated: true)
+        }
         navigationController?.pushViewController(history, animated: true)
     }
 
