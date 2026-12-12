@@ -112,6 +112,11 @@ final class CalculatorViewController: UIViewController {
             self.refreshDisplay()
             self.navigationController?.popViewController(animated: true)
         }
+        history.onDeleteRecord = { [weak self] record in
+            guard let self else { return }
+            self.records.removeAll { $0.id == record.id }
+            self.historyStore.save(self.records)
+        }
         navigationController?.pushViewController(history, animated: true)
     }
 

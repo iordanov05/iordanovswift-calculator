@@ -2,8 +2,9 @@ import UIKit
 
 final class HistoryViewController: UIViewController {
     var onSelectRecord: ((CalculationRecord) -> Void)?
+    var onDeleteRecord: ((CalculationRecord) -> Void)?
 
-    private let records: [CalculationRecord]
+    private var records: [CalculationRecord]
     private let tableView = UITableView(frame: .zero, style: .plain)
 
     init(records: [CalculationRecord]) {
@@ -91,5 +92,25 @@ extension HistoryViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
         onSelectRecord?(records[indexPath.row])
+    }
+
+    func tableView(
+        _ tableView: UITableView,
+        trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath
+    ) -> UISwipeActionsConfiguration? {
+        guard let onDeleteRecord else { return nil }
+        let record = records[indexPath.row]
+        let action = UIContextualAction(style: .destructive, title: "Удалить") { [weak self] _, _, finish in
+            guard let self, let index = records.firstIndex(where: { $0.id == record.id }) else {
+                finish(false)
+                return
+            }
+            records.remove(at: index)
+            onDeleteRecord(record)
+            tableView.deleteRows(at: [IndexPath(row: index, section: 0)], with: .automatic)
+            updateEmptyState()
+            finish(true)
+        }
+        return UISwipeActionsConfiguration(actions: [action])
     }
 }
