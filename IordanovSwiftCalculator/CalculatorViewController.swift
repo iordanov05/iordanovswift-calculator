@@ -6,8 +6,10 @@ final class CalculatorViewController: UIViewController {
     @IBOutlet private weak var resultLabel: UILabel!
     @IBOutlet private weak var keypad: UIStackView!
     @IBOutlet private weak var displayHeight: NSLayoutConstraint!
+    @IBOutlet private weak var historyButton: UIButton!
 
     private var engine = CalculatorEngine()
+    private var latestRecord: CalculationRecord?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -25,7 +27,23 @@ final class CalculatorViewController: UIViewController {
                 button.titleLabel?.font = .systemFont(ofSize: 30)
             }
         }
+        title = "Калькулятор"
+        historyButton.setTitle(nil, for: .normal)
+        historyButton.setImage(UIImage(systemName: "clock"), for: .normal)
+        historyButton.setPreferredSymbolConfiguration(.init(scale: .large), forImageIn: .normal)
+        historyButton.tintColor = .systemBlue
+        historyButton.accessibilityLabel = "Прошлые вычисления"
         refreshDisplay()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        navigationController?.setNavigationBarHidden(false, animated: animated)
+        super.viewWillDisappear(animated)
     }
 
     @IBAction private func tapKey(_ sender: UIButton) {
@@ -36,7 +54,9 @@ final class CalculatorViewController: UIViewController {
         case ",":
             engine.enterDecimalSeparator()
         case "=":
-            engine.evaluate()
+            if let record = engine.evaluate() {
+                latestRecord = record
+            }
         default:
             if let operation = CalculatorOperation(rawValue: key) {
                 engine.chooseOperation(operation)
@@ -51,5 +71,10 @@ final class CalculatorViewController: UIViewController {
         expressionLabel.text = engine.expressionText
         resultLabel.text = engine.displayText
         resultLabel.textColor = .label
+    }
+
+    @IBAction private func openHistory() {
+        let history = HistoryViewController(records: latestRecord.map { [$0] } ?? [])
+        navigationController?.pushViewController(history, animated: true)
     }
 }
