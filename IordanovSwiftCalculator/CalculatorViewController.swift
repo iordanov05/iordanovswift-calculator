@@ -13,6 +13,7 @@ final class CalculatorViewController: UIViewController {
     private let historyStore = HistoryStore()
     private var piResult: String?
     private var isCalculatingPi = false
+    private var surpriseLabel: UILabel?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -58,6 +59,8 @@ final class CalculatorViewController: UIViewController {
             return
         }
         piResult = nil
+        animateKey(sender)
+        let previouslyHadError = engine.hasError
         switch key {
         case "C":
             engine.clear()
@@ -76,6 +79,11 @@ final class CalculatorViewController: UIViewController {
             }
         }
         refreshDisplay()
+        if engine.hasError && !previouslyHadError {
+            animateError()
+        } else if engine.displayText == "3,141592" && !engine.justFinished {
+            showSurprise()
+        }
     }
 
     private func refreshDisplay() {
@@ -109,5 +117,66 @@ final class CalculatorViewController: UIViewController {
                 self.refreshDisplay()
             }
         }
+    }
+
+    private func animateKey(_ button: UIButton) {
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
+        let keyTimes: [NSNumber] = [0, 0.2, 1]
+        let scale = CAKeyframeAnimation(keyPath: "transform.scale")
+        scale.keyTimes = keyTimes
+        scale.values = [1, 0.9, 1]
+        let opacity = CAKeyframeAnimation(keyPath: "opacity")
+        opacity.keyTimes = keyTimes
+        opacity.values = [0.4, 0.8, 1]
+        let animation = CAAnimationGroup()
+        animation.animations = [scale, opacity]
+        animation.duration = 1.5
+        button.layer.add(animation, forKey: "keyPress")
+    }
+
+    private func animateError() {
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
+        let animation = CABasicAnimation(keyPath: "transform.translation.x")
+        animation.fromValue = -5
+        animation.toValue = 5
+        animation.duration = 0.05
+        animation.repeatCount = 5
+        animation.autoreverses = true
+        resultLabel.layer.add(animation, forKey: "invalidInput")
+    }
+
+    private func showSurprise() {
+        guard surpriseLabel == nil else { return }
+        let label = UILabel()
+        label.text = "Вы нашли пасхалку!"
+        label.font = .systemFont(ofSize: 20)
+        label.textAlignment = .center
+        label.backgroundColor = .systemRed
+        label.textColor = .white
+        label.isUserInteractionEnabled = true
+        label.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(closeSurprise)))
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.alpha = 0
+        displayCard.addSubview(label)
+        NSLayoutConstraint.activate([
+            label.centerYAnchor.constraint(equalTo: displayCard.centerYAnchor),
+            label.leadingAnchor.constraint(equalTo: displayCard.leadingAnchor, constant: 20),
+            label.trailingAnchor.constraint(equalTo: displayCard.trailingAnchor, constant: -20),
+            label.heightAnchor.constraint(equalToConstant: 52)
+        ])
+        surpriseLabel = label
+        UIView.animateKeyframes(withDuration: 2, delay: 0.5, options: []) {
+            UIView.addKeyframe(withRelativeStartTime: 0, relativeDuration: 0.5) {
+                label.alpha = 1
+            }
+            UIView.addKeyframe(withRelativeStartTime: 0.5, relativeDuration: 0.5) {
+                label.transform = CGAffineTransform(translationX: 0, y: -38)
+            }
+        }
+    }
+
+    @objc private func closeSurprise() {
+        surpriseLabel?.removeFromSuperview()
+        surpriseLabel = nil
     }
 }
