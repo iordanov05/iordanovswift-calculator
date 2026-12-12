@@ -72,30 +72,30 @@
                                             <stackView id="row-1" axis="horizontal" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" distribution="fillEqually">
                                                 <subviews>
                                                     <button id="key-1-0" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="7">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-1-0" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
                                                         </connections>
                                                     </button>
                                                     <button id="key-1-1" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="8">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-1-1" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
                                                         </connections>
                                                     </button>
                                                     <button id="key-1-2" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="9">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-1-2" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
@@ -116,30 +116,30 @@
                                             <stackView id="row-2" axis="horizontal" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" distribution="fillEqually">
                                                 <subviews>
                                                     <button id="key-2-0" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="4">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-2-0" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
                                                         </connections>
                                                     </button>
                                                     <button id="key-2-1" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="5">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-2-1" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
                                                         </connections>
                                                     </button>
                                                     <button id="key-2-2" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="6">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-2-2" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
@@ -160,30 +160,30 @@
                                             <stackView id="row-3" axis="horizontal" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" distribution="fillEqually">
                                                 <subviews>
                                                     <button id="key-3-0" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="1">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-3-0" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
                                                         </connections>
                                                     </button>
                                                     <button id="key-3-1" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="2">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-3-1" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
                                                         </connections>
                                                     </button>
                                                     <button id="key-3-2" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="3">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-3-2" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
@@ -204,20 +204,20 @@
                                             <stackView id="row-4" axis="horizontal" spacing="0" translatesAutoresizingMaskIntoConstraints="NO" distribution="fill">
                                                 <subviews>
                                                     <button id="key-4-0" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title=",">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-4-0" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
                                                         </connections>
                                                     </button>
                                                     <button id="key-4-1" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
-                                                        <color key="backgroundColor" red="0.33725490196078434" green="0.34509803921568627" blue="0.3764705882352941" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                        <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         <fontDescription key="fontDescription" type="system" pointSize="27" weight="semibold" />
                                                         <state key="normal" title="0">
-                                                            <color key="titleColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                            <color key="titleColor" red="0.06666666666666667" green="0.07058823529411765" blue="0.08627450980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                                         </state>
                                                         <connections>
                                                             <action id="tap-key-4-1" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />

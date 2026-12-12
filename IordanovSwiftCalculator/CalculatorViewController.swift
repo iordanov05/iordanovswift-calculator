@@ -7,6 +7,8 @@ final class CalculatorViewController: UIViewController {
     @IBOutlet private weak var keypad: UIStackView!
     @IBOutlet private weak var displayHeight: NSLayoutConstraint!
 
+    private var engine = CalculatorEngine()
+
     override func viewDidLoad() {
         super.viewDidLoad()
         displayCard.clipsToBounds = true
@@ -23,10 +25,31 @@ final class CalculatorViewController: UIViewController {
                 button.titleLabel?.font = .systemFont(ofSize: 30)
             }
         }
+        refreshDisplay()
     }
 
     @IBAction private func tapKey(_ sender: UIButton) {
         guard let key = sender.currentTitle else { return }
-        print(key)
+        switch key {
+        case "C":
+            engine.clear()
+        case ",":
+            engine.enterDecimalSeparator()
+        case "=":
+            engine.evaluate()
+        default:
+            if let operation = CalculatorOperation(rawValue: key) {
+                engine.chooseOperation(operation)
+            } else {
+                engine.enterDigit(key)
+            }
+        }
+        refreshDisplay()
+    }
+
+    private func refreshDisplay() {
+        expressionLabel.text = engine.expressionText
+        resultLabel.text = engine.displayText
+        resultLabel.textColor = .label
     }
 }
