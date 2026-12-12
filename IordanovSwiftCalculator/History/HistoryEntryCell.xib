@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light" />
+    <dependencies>
+        <deployment identifier="iOS" />
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506" />
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0" />
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" />
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder" />
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="HistoryEntryCell" rowHeight="90" id="Hc0-11-rA1" customClass="HistoryEntryCell" customModule="IordanovSwiftCalculator" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="90" />
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES" />
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Hc0-11-rA1" id="Hc1-11-rA2">
+                <rect key="frame" x="0.0" y="0.0" width="393" height="90" />
+                <autoresizingMask key="autoresizingMask" />
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Hc3-11-rA4" distribution="equalSpacing">
+                        <rect key="frame" x="15" y="15" width="363" height="60" />
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="42" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="Hc5-11-rA6">
+                                <rect key="frame" x="0.0" y="0.0" width="363" height="27" />
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="24" />
+                                <color key="textColor" white="0.08" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                                <nil key="highlightedColor" />
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="7 × 6" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="Hc4-11-rA5">
+                                <rect key="frame" x="0.0" y="42" width="363" height="18" />
+                                <fontDescription key="fontDescription" type="system" pointSize="15" />
+                                <color key="textColor" white="0.4" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+                                <nil key="highlightedColor" />
+                            </label>
+                        </subviews>
+                    </stackView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Hc3-11-rA4" firstAttribute="leading" secondItem="Hc1-11-rA2" secondAttribute="leading" constant="15" id="Hs0-L0-rB1" />
+                    <constraint firstAttribute="trailing" secondItem="Hc3-11-rA4" secondAttribute="trailing" constant="15" id="Hs1-L0-rB2" />
+                    <constraint firstItem="Hc3-11-rA4" firstAttribute="top" secondItem="Hc1-11-rA2" secondAttribute="top" constant="15" id="Hs2-L0-rB3" />
+                    <constraint firstAttribute="bottom" secondItem="Hc3-11-rA4" secondAttribute="bottom" constant="15" id="Hs3-L0-rB4" />
+                    <constraint firstAttribute="height" relation="greaterThanOrEqual" priority="999" constant="90" id="Hs8-L0-rB9" />
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+            <connections>
+                <outlet property="expressionLabel" destination="Hc4-11-rA5" id="Ho2-L0-rC2" />
+                <outlet property="resultLabel" destination="Hc5-11-rA6" id="Ho3-L0-rC3" />
+            </connections>
+        </tableViewCell>
+    </objects>
+</document>

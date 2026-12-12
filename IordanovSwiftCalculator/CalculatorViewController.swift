@@ -9,7 +9,7 @@ final class CalculatorViewController: UIViewController {
     @IBOutlet private weak var historyButton: UIButton!
 
     private var engine = CalculatorEngine()
-    private var latestRecord: CalculationRecord?
+    private var records: [CalculationRecord] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -55,7 +55,7 @@ final class CalculatorViewController: UIViewController {
             engine.enterDecimalSeparator()
         case "=":
             if let record = engine.evaluate() {
-                latestRecord = record
+                records.append(record)
             }
         default:
             if let operation = CalculatorOperation(rawValue: key) {
@@ -74,7 +74,7 @@ final class CalculatorViewController: UIViewController {
     }
 
     @IBAction private func openHistory() {
-        let history = HistoryViewController(records: latestRecord.map { [$0] } ?? [])
+        let history = HistoryViewController(records: records)
         navigationController?.pushViewController(history, animated: true)
     }
 }

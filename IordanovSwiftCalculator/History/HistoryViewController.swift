@@ -1,10 +1,11 @@
 import UIKit
 
 final class HistoryViewController: UIViewController {
-    private let latestRecord: CalculationRecord?
+    private let records: [CalculationRecord]
+    private let tableView = UITableView(frame: .zero, style: .plain)
 
     init(records: [CalculationRecord]) {
-        latestRecord = records.last
+        self.records = Array(records.reversed())
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -18,24 +19,64 @@ final class HistoryViewController: UIViewController {
         title = "Прошлые вычисления"
         view.backgroundColor = .systemGray6
 
-        let resultLabel = UILabel()
-        resultLabel.font = .preferredFont(forTextStyle: .largeTitle)
-        resultLabel.adjustsFontForContentSizeCategory = true
-        resultLabel.textAlignment = .center
-        resultLabel.adjustsFontSizeToFitWidth = true
-        resultLabel.minimumScaleFactor = 0.4
-        resultLabel.textColor = .label
-        resultLabel.text = latestRecord?.result ?? "NoData"
-        resultLabel.accessibilityIdentifier = "historyLatestResult"
-
-        resultLabel.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(resultLabel)
+        tableView.backgroundColor = .clear
+        tableView.separatorInset = UIEdgeInsets(top: 0, left: 15, bottom: 0, right: 0)
+        tableView.tableFooterView = UIView()
+        tableView.rowHeight = UITableView.automaticDimension
+        tableView.estimatedRowHeight = 90
+        tableView.allowsSelection = false
+        tableView.dataSource = self
+        tableView.accessibilityIdentifier = "calculationHistory"
+        tableView.register(
+            UINib(nibName: HistoryEntryCell.reuseIdentifier, bundle: nil),
+            forCellReuseIdentifier: HistoryEntryCell.reuseIdentifier
+        )
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(tableView)
 
         let safeArea = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
-            resultLabel.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor, constant: 24),
-            resultLabel.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor, constant: -24),
-            resultLabel.centerYAnchor.constraint(equalTo: safeArea.centerYAnchor)
+            tableView.leadingAnchor.constraint(equalTo: safeArea.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: safeArea.trailingAnchor),
+            tableView.topAnchor.constraint(equalTo: safeArea.topAnchor),
+            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
+        updateEmptyState()
+    }
+
+    private func updateEmptyState() {
+        guard records.isEmpty else {
+            tableView.backgroundView = nil
+            return
+        }
+
+        let message = UILabel()
+        message.font = .preferredFont(forTextStyle: .body)
+        message.adjustsFontForContentSizeCategory = true
+        message.textAlignment = .center
+        message.numberOfLines = 0
+        message.text = "Вычислений пока нет"
+        message.textColor = .secondaryLabel
+        let container = UIView()
+        message.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(message)
+        NSLayoutConstraint.activate([
+            message.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 24),
+            message.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -24),
+            message.centerYAnchor.constraint(equalTo: container.centerYAnchor)
+        ])
+        tableView.backgroundView = container
+    }
+}
+
+extension HistoryViewController: UITableViewDataSource {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        records.count
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: HistoryEntryCell.reuseIdentifier, for: indexPath)
+        (cell as? HistoryEntryCell)?.apply(records[indexPath.row])
+        return cell
     }
 }

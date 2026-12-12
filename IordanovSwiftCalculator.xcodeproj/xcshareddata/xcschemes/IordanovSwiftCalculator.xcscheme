@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "E9DC8C679EEA47F4246E9A1AE1141D97"
+               BlueprintIdentifier = "02A6B1DFED304F4A9A94BA3C439C9818"
                BuildableName = "IordanovSwiftCalculator.app"
                BlueprintName = "IordanovSwiftCalculator"
                ReferencedContainer = "container:IordanovSwiftCalculator.xcodeproj">
@@ -30,7 +30,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E9DC8C679EEA47F4246E9A1AE1141D97"
+            BlueprintIdentifier = "02A6B1DFED304F4A9A94BA3C439C9818"
             BuildableName = "IordanovSwiftCalculator.app"
             BlueprintName = "IordanovSwiftCalculator"
             ReferencedContainer = "container:IordanovSwiftCalculator.xcodeproj">
@@ -53,7 +53,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E9DC8C679EEA47F4246E9A1AE1141D97"
+            BlueprintIdentifier = "02A6B1DFED304F4A9A94BA3C439C9818"
             BuildableName = "IordanovSwiftCalculator.app"
             BlueprintName = "IordanovSwiftCalculator"
             ReferencedContainer = "container:IordanovSwiftCalculator.xcodeproj">
@@ -70,7 +70,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "E9DC8C679EEA47F4246E9A1AE1141D97"
+            BlueprintIdentifier = "02A6B1DFED304F4A9A94BA3C439C9818"
             BuildableName = "IordanovSwiftCalculator.app"
             BlueprintName = "IordanovSwiftCalculator"
             ReferencedContainer = "container:IordanovSwiftCalculator.xcodeproj">
