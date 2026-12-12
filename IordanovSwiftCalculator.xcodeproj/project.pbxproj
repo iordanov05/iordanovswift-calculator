@@ -7,35 +7,37 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		008010FB5262563C07FDF740B8CAA66F /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A61EA403955E871933D2E58F5CD65A2 /* HistoryStore.swift */; };
-		07B99DB7DCDA88206C4D9C92172A09B0 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 37E3FE915A707F451439E4C4F8994127 /* Main.storyboard */; };
-		2112E2D7A23A820F5ABC56AAD97F7289 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E537A7BE208C5A151B5CDAC8D9CDE12 /* AppDelegate.swift */; };
-		22E85D4B8131CBB9B6274B13C1D8412E /* HistoryEntryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 497FBBAFA46A85BE6D9679660F3961A3 /* HistoryEntryCell.xib */; };
-		8F5B04CB744243F4660A9731DEA8057A /* CalculatorEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1FD076DF79D58250BF4E3D06C080942 /* CalculatorEngine.swift */; };
-		B51BABC807D4DF69BE0AA6B4F69FE352 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3920D5879794D39154BD5F4F851F46F /* SceneDelegate.swift */; };
-		EC9CF791A187E3A553D53FB9FE24F39A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 4992A2E3417A640A05F4A9ED4231D91A /* LaunchScreen.storyboard */; };
-		F2A08BC379797EDA09AAE600B4E3300B /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 232DED146418D1DBA0433C8BEF2A8A17 /* HistoryViewController.swift */; };
-		F4CDB7382CBA52CFD00473A3403E083E /* HistoryEntryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CADDD99A825C1A853B4AD3A3A6E1FD4 /* HistoryEntryCell.swift */; };
-		FD1E8284756C6B58A0A33285C8DFF74C /* CalculatorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 805820DA1A78F05DD467BE9003D7EBF8 /* CalculatorViewController.swift */; };
+		124F58B8D2846D96D5117151DE3336E0 /* CalculatorEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D119F742CF1DE91FFDBCD2D241E078D0 /* CalculatorEngine.swift */; };
+		1B0B3EE81445F81DD6FC0807A122F406 /* HistoryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A6B457170249881EAC803A1F5DDCF8 /* HistoryViewController.swift */; };
+		22C543F050376A581F87F43912730D6D /* HistoryEntryCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7F4644F6BB8E5231F3E8812CEC2976BF /* HistoryEntryCell.xib */; };
+		33E60D47E6E7062A0FAED66F46B54129 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 40FEEF964B29BEF2E36CCF4B993BBBCC /* Main.storyboard */; };
+		3CAE5B643C01185DAF5582B9DC1EF334 /* PiDigits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ABDB5646A5CBA19B7D2E19C42A21D15 /* PiDigits.swift */; };
+		3D7C27F3B2FF898301BBFFDD4EDF01BD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86B26FAF8891FBC087BA52C02E596822 /* AppDelegate.swift */; };
+		41E19BB4CE9310923705EFDAD7EA03C9 /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF10EBB047A9AA82F535BF3C8BE091FD /* HistoryStore.swift */; };
+		676E0B9ACCA76501F3E8B44EE6C473C6 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F939CA1E161A7B38B9AD4C6D1D74903 /* SceneDelegate.swift */; };
+		B24141E02A90BFFA10CD9439AB5EF84E /* HistoryEntryCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C16BB285BF938AC4F211C08CD116126 /* HistoryEntryCell.swift */; };
+		B7D6592A46AB60CAD703E64A7C853AC0 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 973304004BDD559D4A849B053738F4AC /* LaunchScreen.storyboard */; };
+		C4A900BA37A0A4221925EF2DA389C294 /* CalculatorViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DF1D4C134B74B5E4AE0B4417FA84B6D /* CalculatorViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0048606A7B80B7B9B7705DA0CAF847BE /* IordanovSwiftCalculator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IordanovSwiftCalculator.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		1CADDD99A825C1A853B4AD3A3A6E1FD4 /* HistoryEntryCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryEntryCell.swift; sourceTree = "<group>"; };
-		232DED146418D1DBA0433C8BEF2A8A17 /* HistoryViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
-		37E3FE915A707F451439E4C4F8994127 /* Main.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
-		497FBBAFA46A85BE6D9679660F3961A3 /* HistoryEntryCell.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = HistoryEntryCell.xib; sourceTree = "<group>"; };
-		4992A2E3417A640A05F4A9ED4231D91A /* LaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
-		6E537A7BE208C5A151B5CDAC8D9CDE12 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		14A6B457170249881EAC803A1F5DDCF8 /* HistoryViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryViewController.swift; sourceTree = "<group>"; };
+		2DF1D4C134B74B5E4AE0B4417FA84B6D /* CalculatorViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculatorViewController.swift; sourceTree = "<group>"; };
+		40FEEF964B29BEF2E36CCF4B993BBBCC /* Main.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = Main.storyboard; sourceTree = "<group>"; };
+		4ABDB5646A5CBA19B7D2E19C42A21D15 /* PiDigits.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PiDigits.swift; sourceTree = "<group>"; };
 		705E3D3DAAE324FD52BEE2F2B35A3916 /* AppInfo.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = AppInfo.plist; sourceTree = "<group>"; };
-		7A61EA403955E871933D2E58F5CD65A2 /* HistoryStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
-		805820DA1A78F05DD467BE9003D7EBF8 /* CalculatorViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculatorViewController.swift; sourceTree = "<group>"; };
-		A3920D5879794D39154BD5F4F851F46F /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		F1FD076DF79D58250BF4E3D06C080942 /* CalculatorEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculatorEngine.swift; sourceTree = "<group>"; };
+		7C16BB285BF938AC4F211C08CD116126 /* HistoryEntryCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryEntryCell.swift; sourceTree = "<group>"; };
+		7F4644F6BB8E5231F3E8812CEC2976BF /* HistoryEntryCell.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = HistoryEntryCell.xib; sourceTree = "<group>"; };
+		86B26FAF8891FBC087BA52C02E596822 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8F939CA1E161A7B38B9AD4C6D1D74903 /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		973304004BDD559D4A849B053738F4AC /* LaunchScreen.storyboard */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		D119F742CF1DE91FFDBCD2D241E078D0 /* CalculatorEngine.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalculatorEngine.swift; sourceTree = "<group>"; };
+		DF10EBB047A9AA82F535BF3C8BE091FD /* HistoryStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		A736236759EB3483A48E94067986D2A4 /* Frameworks */ = {
+		163B0E527CA1B32AC57A1DFE111817D6 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -45,21 +47,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		3F9B87A9CAC5E97123367EAFB33AABDC /* IordanovSwiftCalculator */ = {
-			isa = PBXGroup;
-			children = (
-				6E537A7BE208C5A151B5CDAC8D9CDE12 /* AppDelegate.swift */,
-				F1FD076DF79D58250BF4E3D06C080942 /* CalculatorEngine.swift */,
-				805820DA1A78F05DD467BE9003D7EBF8 /* CalculatorViewController.swift */,
-				EFBE18F5695FC31F8A9A884CA4460BE1 /* History */,
-				4992A2E3417A640A05F4A9ED4231D91A /* LaunchScreen.storyboard */,
-				37E3FE915A707F451439E4C4F8994127 /* Main.storyboard */,
-				A3920D5879794D39154BD5F4F851F46F /* SceneDelegate.swift */,
-			);
-			name = IordanovSwiftCalculator;
-			path = IordanovSwiftCalculator;
-			sourceTree = "<group>";
-		};
 		4418FE4FC35B7D8D5766EE385984585D /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -74,8 +61,36 @@
 				4418FE4FC35B7D8D5766EE385984585D /* Products */,
 				C9430D43A1F1AD3A8A7D6728F1D7E937 /* Frameworks */,
 				705E3D3DAAE324FD52BEE2F2B35A3916 /* AppInfo.plist */,
-				3F9B87A9CAC5E97123367EAFB33AABDC /* IordanovSwiftCalculator */,
+				8CA5F03FFC4EE434D25FE1D4D9F681BD /* IordanovSwiftCalculator */,
 			);
+			sourceTree = "<group>";
+		};
+		8CA5F03FFC4EE434D25FE1D4D9F681BD /* IordanovSwiftCalculator */ = {
+			isa = PBXGroup;
+			children = (
+				86B26FAF8891FBC087BA52C02E596822 /* AppDelegate.swift */,
+				D119F742CF1DE91FFDBCD2D241E078D0 /* CalculatorEngine.swift */,
+				2DF1D4C134B74B5E4AE0B4417FA84B6D /* CalculatorViewController.swift */,
+				BB2DA86BAB886BAF6FC10763CFB07E2D /* History */,
+				973304004BDD559D4A849B053738F4AC /* LaunchScreen.storyboard */,
+				40FEEF964B29BEF2E36CCF4B993BBBCC /* Main.storyboard */,
+				4ABDB5646A5CBA19B7D2E19C42A21D15 /* PiDigits.swift */,
+				8F939CA1E161A7B38B9AD4C6D1D74903 /* SceneDelegate.swift */,
+			);
+			name = IordanovSwiftCalculator;
+			path = IordanovSwiftCalculator;
+			sourceTree = "<group>";
+		};
+		BB2DA86BAB886BAF6FC10763CFB07E2D /* History */ = {
+			isa = PBXGroup;
+			children = (
+				7C16BB285BF938AC4F211C08CD116126 /* HistoryEntryCell.swift */,
+				7F4644F6BB8E5231F3E8812CEC2976BF /* HistoryEntryCell.xib */,
+				DF10EBB047A9AA82F535BF3C8BE091FD /* HistoryStore.swift */,
+				14A6B457170249881EAC803A1F5DDCF8 /* HistoryViewController.swift */,
+			);
+			name = History;
+			path = History;
 			sourceTree = "<group>";
 		};
 		C9430D43A1F1AD3A8A7D6728F1D7E937 /* Frameworks */ = {
@@ -93,28 +108,16 @@
 			name = iOS;
 			sourceTree = "<group>";
 		};
-		EFBE18F5695FC31F8A9A884CA4460BE1 /* History */ = {
-			isa = PBXGroup;
-			children = (
-				1CADDD99A825C1A853B4AD3A3A6E1FD4 /* HistoryEntryCell.swift */,
-				497FBBAFA46A85BE6D9679660F3961A3 /* HistoryEntryCell.xib */,
-				7A61EA403955E871933D2E58F5CD65A2 /* HistoryStore.swift */,
-				232DED146418D1DBA0433C8BEF2A8A17 /* HistoryViewController.swift */,
-			);
-			name = History;
-			path = History;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		C92BC109175F9CA2820D02BB4859D9A0 /* IordanovSwiftCalculator */ = {
+		954DB8E90E80143D2671558D54C93E46 /* IordanovSwiftCalculator */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 823F7F50C1DA0E011F8487D5D12E66DC /* Build configuration list for PBXNativeTarget "IordanovSwiftCalculator" */;
+			buildConfigurationList = 73FCF7B51AEA27F812D48F08ADF9C69C /* Build configuration list for PBXNativeTarget "IordanovSwiftCalculator" */;
 			buildPhases = (
-				11C66E4D3D7D650E7705D26EA664B702 /* Sources */,
-				A736236759EB3483A48E94067986D2A4 /* Frameworks */,
-				9A8C2A0F92A7CFB6FDDB6BE645351916 /* Resources */,
+				EF65895947A876B6F218B603ACAC3D56 /* Sources */,
+				163B0E527CA1B32AC57A1DFE111817D6 /* Frameworks */,
+				8698C698AB421EBD69FDA7A9F3EE17C1 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -147,36 +150,37 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				C92BC109175F9CA2820D02BB4859D9A0 /* IordanovSwiftCalculator */,
+				954DB8E90E80143D2671558D54C93E46 /* IordanovSwiftCalculator */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		9A8C2A0F92A7CFB6FDDB6BE645351916 /* Resources */ = {
+		8698C698AB421EBD69FDA7A9F3EE17C1 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				22E85D4B8131CBB9B6274B13C1D8412E /* HistoryEntryCell.xib in Resources */,
-				EC9CF791A187E3A553D53FB9FE24F39A /* LaunchScreen.storyboard in Resources */,
-				07B99DB7DCDA88206C4D9C92172A09B0 /* Main.storyboard in Resources */,
+				22C543F050376A581F87F43912730D6D /* HistoryEntryCell.xib in Resources */,
+				B7D6592A46AB60CAD703E64A7C853AC0 /* LaunchScreen.storyboard in Resources */,
+				33E60D47E6E7062A0FAED66F46B54129 /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		11C66E4D3D7D650E7705D26EA664B702 /* Sources */ = {
+		EF65895947A876B6F218B603ACAC3D56 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2112E2D7A23A820F5ABC56AAD97F7289 /* AppDelegate.swift in Sources */,
-				8F5B04CB744243F4660A9731DEA8057A /* CalculatorEngine.swift in Sources */,
-				FD1E8284756C6B58A0A33285C8DFF74C /* CalculatorViewController.swift in Sources */,
-				F4CDB7382CBA52CFD00473A3403E083E /* HistoryEntryCell.swift in Sources */,
-				008010FB5262563C07FDF740B8CAA66F /* HistoryStore.swift in Sources */,
-				F2A08BC379797EDA09AAE600B4E3300B /* HistoryViewController.swift in Sources */,
-				B51BABC807D4DF69BE0AA6B4F69FE352 /* SceneDelegate.swift in Sources */,
+				3D7C27F3B2FF898301BBFFDD4EDF01BD /* AppDelegate.swift in Sources */,
+				124F58B8D2846D96D5117151DE3336E0 /* CalculatorEngine.swift in Sources */,
+				C4A900BA37A0A4221925EF2DA389C294 /* CalculatorViewController.swift in Sources */,
+				B24141E02A90BFFA10CD9439AB5EF84E /* HistoryEntryCell.swift in Sources */,
+				41E19BB4CE9310923705EFDAD7EA03C9 /* HistoryStore.swift in Sources */,
+				1B0B3EE81445F81DD6FC0807A122F406 /* HistoryViewController.swift in Sources */,
+				3CAE5B643C01185DAF5582B9DC1EF334 /* PiDigits.swift in Sources */,
+				676E0B9ACCA76501F3E8B44EE6C473C6 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -237,7 +241,7 @@
 			};
 			name = Release;
 		};
-		820210C5948901A49FB17AFF86259065 /* Debug */ = {
+		B535B08EF178AD74B485F5CA10F0581D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -256,27 +260,6 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
-		};
-		9F92DDA97C015C87966BFE0DC613E080 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = AppInfo.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.iordanov05.IordanovSwiftCalculator;
-				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
 		};
 		D53DB660E3A11DAAFE3E8E89A5BCC94E /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -339,23 +322,44 @@
 			};
 			name = Debug;
 		};
+		E633AA86D4FF76CD748CCCFFDBA7966D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AppInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.iordanov05.IordanovSwiftCalculator;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		73FCF7B51AEA27F812D48F08ADF9C69C /* Build configuration list for PBXNativeTarget "IordanovSwiftCalculator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E633AA86D4FF76CD748CCCFFDBA7966D /* Release */,
+				B535B08EF178AD74B485F5CA10F0581D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		7D74EF5A684685578D7295149008158C /* Build configuration list for PBXProject "IordanovSwiftCalculator" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D53DB660E3A11DAAFE3E8E89A5BCC94E /* Debug */,
 				31435AB606400AF01C81D8C6758A0443 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		823F7F50C1DA0E011F8487D5D12E66DC /* Build configuration list for PBXNativeTarget "IordanovSwiftCalculator" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				9F92DDA97C015C87966BFE0DC613E080 /* Release */,
-				820210C5948901A49FB17AFF86259065 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

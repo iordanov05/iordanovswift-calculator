@@ -32,6 +32,19 @@
                                     <view translatesAutoresizingMaskIntoConstraints="NO" id="display-card">
                                         <color key="backgroundColor" red="1.0" green="1.0" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
                                         <subviews>
+                                            <button id="pi-key" buttonType="custom" translatesAutoresizingMaskIntoConstraints="NO">
+                                                <color key="backgroundColor" red="0.8980392156862745" green="0.8980392156862745" blue="0.9176470588235294" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                <fontDescription key="fontDescription" type="system" pointSize="24" weight="semibold" />
+                                                <state key="normal" title="π">
+                                                    <color key="titleColor" red="0.0" green="0.47843137254901963" blue="1.0" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
+                                                </state>
+                                                <connections>
+                                                    <action id="tap-pi-key" selector="tapKey:" destination="calculator-screen" eventType="touchUpInside" />
+                                                </connections>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="42" id="pi-height" />
+                                                </constraints>
+                                            </button>
                                             <label id="expression-label" text=" " opaque="NO" userInteractionEnabled="NO" translatesAutoresizingMaskIntoConstraints="NO" textAlignment="right" lineBreakMode="headTruncation">
                                                 <fontDescription key="fontDescription" type="system" pointSize="17" weight="regular" />
                                                 <color key="textColor" red="0.38823529411764707" green="0.40784313725490196" blue="0.45098039215686275" alpha="1" colorSpace="custom" customColorSpace="sRGB" />
@@ -43,11 +56,14 @@
                                         </subviews>
                                         <constraints>
                                             <constraint firstAttribute="height" constant="220" id="display-height" />
+                                            <constraint id="pi-top" firstItem="pi-key" firstAttribute="top" secondItem="display-card" secondAttribute="top" constant="14" />
+                                            <constraint id="pi-leading" firstItem="pi-key" firstAttribute="leading" secondItem="display-card" secondAttribute="leading" constant="20" />
+                                            <constraint firstItem="pi-key" firstAttribute="width" constant="52" id="pi-width" />
                                             <constraint id="expression-label-left" firstItem="expression-label" firstAttribute="leading" secondItem="display-card" secondAttribute="leading" constant="20" />
                                             <constraint id="expression-label-right" firstItem="expression-label" firstAttribute="trailing" secondItem="display-card" secondAttribute="trailing" constant="-20" />
                                             <constraint id="result-label-left" firstItem="result-label" firstAttribute="leading" secondItem="display-card" secondAttribute="leading" constant="20" />
                                             <constraint id="result-label-right" firstItem="result-label" firstAttribute="trailing" secondItem="display-card" secondAttribute="trailing" constant="-20" />
-                                            <constraint id="expression-top" firstItem="expression-label" firstAttribute="top" secondItem="display-card" secondAttribute="top" constant="18" />
+                                            <constraint id="expression-top" firstItem="expression-label" firstAttribute="top" secondItem="display-card" secondAttribute="top" constant="63" />
                                             <constraint id="result-bottom" firstItem="result-label" firstAttribute="bottom" secondItem="display-card" secondAttribute="bottom" constant="-20" />
                                         </constraints>
                                     </view>

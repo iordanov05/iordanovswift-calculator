@@ -11,6 +11,8 @@ final class CalculatorViewController: UIViewController {
     private var engine = CalculatorEngine()
     private var records: [CalculationRecord] = []
     private let historyStore = HistoryStore()
+    private var piResult: String?
+    private var isCalculatingPi = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -50,6 +52,12 @@ final class CalculatorViewController: UIViewController {
 
     @IBAction private func tapKey(_ sender: UIButton) {
         guard let key = sender.currentTitle else { return }
+        guard !isCalculatingPi else { return }
+        if key == "π" {
+            calculatePi()
+            return
+        }
+        piResult = nil
         switch key {
         case "C":
             engine.clear()
@@ -71,13 +79,35 @@ final class CalculatorViewController: UIViewController {
     }
 
     private func refreshDisplay() {
-        expressionLabel.text = engine.expressionText
-        resultLabel.text = engine.displayText
+        expressionLabel.text = piResult == nil ? engine.expressionText : "π"
+        resultLabel.text = piResult ?? engine.displayText
         resultLabel.textColor = .label
     }
 
     @IBAction private func openHistory() {
         let history = HistoryViewController(records: records)
         navigationController?.pushViewController(history, animated: true)
+    }
+
+    private func calculatePi() {
+        guard piResult == nil, !engine.hasError,
+              let places = Int(engine.displayText), (0...PiDigits.maximumPlaces).contains(places) else {
+            expressionLabel.text = "Введите число знаков от 0 до \(PiDigits.maximumPlaces)"
+            return
+        }
+        isCalculatingPi = true
+        expressionLabel.text = "Расчёт π"
+        keypad.alpha = 0.65
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let result = PiDigits.calculate(decimalPlaces: places)
+            DispatchQueue.main.async { [weak self] in
+                guard let self else { return }
+                self.isCalculatingPi = false
+                self.keypad.alpha = 1
+                self.engine.clear()
+                self.piResult = result
+                self.refreshDisplay()
+            }
+        }
     }
 }
