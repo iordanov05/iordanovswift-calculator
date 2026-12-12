@@ -10,6 +10,7 @@ final class CalculatorViewController: UIViewController {
 
     private var engine = CalculatorEngine()
     private var records: [CalculationRecord] = []
+    private let historyStore = HistoryStore()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -33,6 +34,7 @@ final class CalculatorViewController: UIViewController {
         historyButton.setPreferredSymbolConfiguration(.init(scale: .large), forImageIn: .normal)
         historyButton.tintColor = .systemBlue
         historyButton.accessibilityLabel = "Прошлые вычисления"
+        records = historyStore.load()
         refreshDisplay()
     }
 
@@ -56,6 +58,7 @@ final class CalculatorViewController: UIViewController {
         case "=":
             if let record = engine.evaluate() {
                 records.append(record)
+                historyStore.save(records)
             }
         default:
             if let operation = CalculatorOperation(rawValue: key) {
